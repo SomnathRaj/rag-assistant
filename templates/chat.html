@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Chat &middot; Personal Knowledge Base AI Assistant{% endblock %}
+
+{% block content %}
+  <section class="page-header chat-page-header">
+    <div>
+      <h1>Ask Your Knowledge Base</h1>
+      <p class="subtitle">
+        Answers are grounded in your uploaded documents and cite source filenames and pages when available.
+      </p>
+    </div>
+    <a class="btn btn-secondary btn-sm" href="{{ url_for('index') }}">Manage Documents</a>
+  </section>
+
+  <section class="card chat-shell" aria-label="Knowledge base chat">
+    <div id="chat-messages" class="chat-messages" role="log" aria-live="polite">
+      <div id="chat-empty-state" class="empty-state">
+        <p class="empty-title">Ask a question about your uploaded documents</p>
+        <p class="muted">
+          Example: &ldquo;What is Flask, and how is it different from Django?&rdquo;
+        </p>
+      </div>
+    </div>
+
+    <div id="chat-error" class="alert alert-error hidden" role="alert"></div>
+
+    <form id="chat-form" class="chat-form" novalidate>
+      <label class="sr-only" for="question-input">Your question</label>
+      <textarea
+        id="question-input"
+        class="question-input"
+        rows="2"
+        placeholder="Ask a question about your documents&hellip; (Enter to send, Shift+Enter for new line)"
+      ></textarea>
+      <button id="send-btn" type="submit" class="btn btn-primary send-btn">Send</button>
+    </form>
+  </section>
+{% endblock %}

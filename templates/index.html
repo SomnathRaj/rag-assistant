@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Documents &middot; Personal Knowledge Base AI Assistant{% endblock %}
+
+{% block content %}
+  <section class="page-header">
+    <h1>Personal Knowledge Base</h1>
+    <p class="subtitle">
+      Upload PDF or TXT documents, index them into ChromaDB, and ask grounded questions powered by Gemini.
+    </p>
+  </section>
+
+  <section class="card" aria-labelledby="upload-heading">
+    <h2 id="upload-heading">Upload Document</h2>
+    <p class="muted">
+      Accepted formats: <strong>{{ allowed_extensions | join(', ') }}</strong>
+      &middot; Maximum size: <strong>{{ max_upload_size_mb }} MB</strong>
+    </p>
+
+    <form
+      id="upload-form"
+      class="upload-form"
+      data-max-size-mb="{{ max_upload_size_mb }}"
+      novalidate
+    >
+      <div class="upload-row">
+        <label class="sr-only" for="file-input">Choose a PDF or TXT document</label>
+        <input
+          id="file-input"
+          name="file"
+          type="file"
+          class="file-input"
+          accept="{% for ext in allowed_extensions %}.{{ ext | lower }}{% if not loop.last %},{% endif %}{% endfor %}"
+        />
+        <button id="upload-btn" type="submit" class="btn btn-primary">
+          Upload &amp; Index
+        </button>
+      </div>
+
+      <div id="upload-progress" class="inline-status hidden" role="status" aria-live="polite">
+        <span class="spinner" aria-hidden="true"></span>
+        <span>Uploading, extracting text, generating embeddings, and indexing&hellip;</span>
+      </div>
+
+      <div id="upload-feedback" class="alert hidden" role="alert" aria-live="polite"></div>
+    </form>
+  </section>
+
+  <section class="card" aria-labelledby="docs-heading">
+    <div class="card-header">
+      <div class="card-title-group">
+        <h2 id="docs-heading">Uploaded Documents</h2>
+        <span id="doc-count" class="count-pill">0</span>
+      </div>
+      <div class="header-actions">
+        <button id="refresh-docs-btn" type="button" class="btn btn-secondary btn-sm">
+          Refresh
+        </button>
+        <a class="btn btn-primary btn-sm" href="{{ url_for('chat') }}">Open Chat</a>
+      </div>
+    </div>
+
+    <div id="docs-loading" class="inline-status hidden" role="status" aria-live="polite">
+      <span class="spinner" aria-hidden="true"></span>
+      <span>Loading documents&hellip;</span>
+    </div>
+
+    <div id="docs-error" class="alert alert-error hidden" role="alert"></div>
+
+    <div id="document-list" class="document-list"></div>
+  </section>
+
+  <dialog id="delete-dialog" class="confirm-dialog" aria-labelledby="delete-dialog-title">
+    <h3 id="delete-dialog-title">Delete document?</h3>
+    <p id="delete-dialog-message" class="muted">
+      This will permanently remove the uploaded file, its metadata, and all indexed vectors from ChromaDB.
+    </p>
+    <div class="dialog-actions">
+      <button id="cancel-delete-btn" type="button" class="btn btn-secondary">Cancel</button>
+      <button id="confirm-delete-btn" type="button" class="btn btn-danger">Delete</button>
+    </div>
+  </dialog>
+{% endblock %}
