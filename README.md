@@ -1,4 +1,4 @@
-# Personal Knowledge Base AI Assistant
+# A Personal Knowledge Base AI Assistant
 
 A beginner-friendly Retrieval-Augmented Generation (RAG) web application built with **Flask**, **LangChain**, **ChromaDB**, and **Google Gemini**.
 
